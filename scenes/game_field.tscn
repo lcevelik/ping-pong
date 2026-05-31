@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qr8ia"]
+size = Vector2(1280, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqygk"]
+size = Vector2(1280, 10)
+
+[node name="GameField" type="Node2D" unique_id=650500450]
+
+[node name="Background" type="ColorRect" parent="." unique_id=2127883881]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.05, 0.08, 0.05, 1)
+
+[node name="Border" type="ColorRect" parent="." unique_id=1544003221]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 1285.0
+offset_bottom = 725.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.3, 0.5, 0.3, 1)
+
+[node name="Field" type="ColorRect" parent="." unique_id=345942571]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 1270.0
+offset_bottom = 710.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.02, 0.06, 0.02, 1)
+
+[node name="CenterLine" type="ColorRect" parent="." unique_id=1835520762]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 639.0
+offset_right = 641.0
+offset_bottom = 720.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.7, 0.7, 0.7, 0.5)
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=166125975]
+position = Vector2(640, 5)
+
+[node name="@CollisionShape2D@2" type="CollisionShape2D" parent="TopWall" unique_id=1013056132]
+shape = SubResource("RectangleShape2D_qr8ia")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1253078856]
+position = Vector2(640, 715)
+
+[node name="@CollisionShape2D@3" type="CollisionShape2D" parent="BottomWall" unique_id=1627807660]
+shape = SubResource("RectangleShape2D_kqygk")

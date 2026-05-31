@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31swd"]
+size = Vector2(13, 118)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xiby"]
+size = Vector2(20, 125)
+
+[node name="Paddle" type="CharacterBody2D" unique_id=134415681]
+
+[node name="PaddleSprite" type="ColorRect" parent="." unique_id=2013708493]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.5
+offset_top = -60.0
+offset_right = 7.5
+offset_bottom = 60.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=750117869]
+shape = SubResource("RectangleShape2D_31swd")
+
+[node name="HitArea" type="Area2D" parent="." unique_id=784111659]
+collision_layer = 2
+collision_mask = 4
+
+[node name="@CollisionShape2D@2" type="CollisionShape2D" parent="HitArea" unique_id=272484755]
+shape = SubResource("RectangleShape2D_3xiby")

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/game_field.tscn" id="1_tipki"]
+[ext_resource type="PackedScene" path="res://scenes/paddle.tscn" id="2_85g3d"]
+[ext_resource type="Script" path="res://scripts/PaddleController.cs" id="3_choun"]
+[ext_resource type="PackedScene" path="res://scenes/ball.tscn" id="4_ya4ey"]
+[ext_resource type="Script" path="res://scripts/BallController.cs" id="5_eb6dy"]
+[ext_resource type="PackedScene" path="res://scenes/score_ui.tscn" id="6_trceg"]
+[ext_resource type="Script" path="res://scripts/ScoreUIManager.cs" id="7_a8y0u"]
+[ext_resource type="Script" path="res://scripts/GameManager.cs" id="8_jkv2x"]
+
+[node name="Main" type="Node2D" unique_id=1146181153]
+
+[node name="GameField" type="Node2D" parent="." unique_id=650500450 instance=ExtResource("1_tipki")]
+
+[node name="Paddle1" type="CharacterBody2D" parent="." unique_id=134415681 instance=ExtResource("2_85g3d")]
+position = Vector2(80, 360)
+script = ExtResource("3_choun")
+
+[node name="Paddle2" type="CharacterBody2D" parent="." unique_id=1701191156 instance=ExtResource("2_85g3d")]
+position = Vector2(1200, 360)
+script = ExtResource("3_choun")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=442687057 instance=ExtResource("4_ya4ey")]
+position = Vector2(640, 360)
+script = ExtResource("5_eb6dy")
+
+[node name="ScoreUI" type="CanvasLayer" parent="." unique_id=703944294 instance=ExtResource("6_trceg")]
+script = ExtResource("7_a8y0u")
+
+[node name="GameManager" type="Node2D" parent="." unique_id=1068041756]
+script = ExtResource("8_jkv2x")
